@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>For Vaishuu — December 26</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink-primary: #2c2135;
+        --ink-soft: #584966;
+        --ink-muted: #766580;
+        --amber-bronze: #99643a;
+        --rose-editorial: #a75274;
+        --ivory-panel: rgba(255, 250, 244, 0.84);
+        --ivory-border: rgba(176, 136, 98, 0.36);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%; min-height: 100dvh; background-color: #ede4db; color: var(--ink-primary);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow-x: hidden; -webkit-font-smoothing: antialiased;
+      }
+
+      .font-display { font-family: 'Cinzel', Georgia, serif; }
+      .font-poetic { font-family: 'Cormorant Garamond', Georgia, serif; }
+      .font-handwritten { font-family: 'Caveat', cursive; }
+
+      .unified-backdrop {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background: url('./public/images/campus-backdrop.jpg') center / cover no-repeat;
+        transform: scale(1.02);
+      }
+      .unified-backdrop-veil {
+        position: fixed; inset: 0; z-index: 1; pointer-events: none;
+        background:
+          radial-gradient(circle at 78% 16%, rgba(255, 241, 206, 0.44), rgba(255, 224, 194, 0.08) 46%, transparent 72%),
+          linear-gradient(180deg, rgba(248, 242, 234, 0.36) 0%, rgba(242, 232, 224, 0.48) 55%, rgba(62, 48, 56, 0.24) 100%);
+      }
+
+      .app-shell {
+        position: relative; z-index: 2; min-height: 100dvh;
+        display: flex; flex-direction: column; justify-content: space-between;
+        padding: 1.1rem 1rem 1.5rem;
+      }
+
+      .chapter-nav-wrap { display: flex; justify-content: center; min-height: 40px; align-items: center; }
+      .chapter-nav-bar {
+        display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.28rem;
+        padding: 0.38rem 0.78rem; border-radius: 999px;
+        background: rgba(255, 250, 244, 0.86); border: 1px solid var(--ivory-border);
+        backdrop-filter: blur(16px); box-shadow: 0 10px 28px rgba(48, 36, 48, 0.14);
+      }
+      .chapter-pill {
+        border: none; background: transparent; color: var(--ink-muted);
+        padding: 0.3rem 0.68rem; border-radius: 999px; font-size: 0.74rem; font-weight: 500; cursor: pointer;
+      }
+      .chapter-pill.active {
+        background: linear-gradient(135deg, #f3dac0, #efd3df); color: var(--ink-primary); font-weight: 600;
+      }
+
+      .cinema-card {
+        position: relative; width: 100%; max-width: 780px; margin: 0 auto;
+        padding: 2.2rem 2rem; border-radius: 22px; background: var(--ivory-panel);
+        border: 1px solid var(--ivory-border); backdrop-filter: blur(20px);
+        box-shadow: 0 26px 70px rgba(38, 28, 44, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        animation: fadeIn 0.45s ease;
+      }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+      .cinema-card--wide { max-width: 980px; }
+      .cinema-card--narrow { max-width: 480px; text-align: center; }
+
+      .chapter-eyebrow {
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--amber-bronze); margin-bottom: 0.85rem;
+      }
+      .cinema-heading {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(1.75rem, 4.2vw, 2.45rem); font-weight: 600; line-height: 1.24;
+        color: var(--ink-primary); margin-bottom: 0.45rem;
+      }
+      .cinema-subline {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.16rem; font-style: italic; color: var(--ink-soft); line-height: 1.5; margin-bottom: 1.4rem;
+      }
+      .cinema-prose {
+        font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.24rem; line-height: 1.7; color: var(--ink-primary);
+      }
+
+      .btn-cinema {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        padding: 0.84rem 1.65rem; border-radius: 999px; border: 1px solid rgba(153, 100, 58, 0.44);
+        background: linear-gradient(135deg, #f3dac0, #ecd1dd); color: #2c2135;
+        font-weight: 600; font-size: 0.88rem; cursor: pointer; text-decoration: none;
+        box-shadow: 0 8px 22px rgba(56, 40, 48, 0.12);
+      }
+      .btn-ghost {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+        padding: 0.65rem 1.2rem; border-radius: 999px; border: 1px solid rgba(153, 100, 58, 0.34);
+        background: rgba(255, 255, 255, 0.72); color: var(--ink-soft); font-size: 0.84rem; cursor: pointer;
+      }
+      .chapter-footer {
+        display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+        padding-top: 1.15rem; margin-top: 1.5rem; border-top: 1px solid rgba(176, 136, 98, 0.24); flex-wrap: wrap;
+      }
+
+      .wish-split { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(240px, 0.82fr); align-items: center; gap: 2.2rem; }
+      .rk-painting { width: 100%; max-width: 320px; height: auto; border-radius: 18px; mix-blend-mode: multiply; filter: drop-shadow(0 12px 26px rgba(120, 84, 56, 0.16)); }
+
+      .scrapbook-shell { width: 100%; max-width: 1020px; margin: 0 auto; padding: 1.2rem 1rem; }
+      .scrapbook-header { max-width: 640px; padding: 1.4rem 1.75rem; border-radius: 18px; background: rgba(255, 250, 244, 0.86); border: 1px solid var(--ivory-border); backdrop-filter: blur(16px); margin-bottom: 1.75rem; }
+      .scrapbook-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.75rem; align-items: start; }
+      .polaroid-tile {
+        position: relative; text-align: left; background: #fffdfb; padding: 0.85rem 0.85rem 1.35rem;
+        border-radius: 8px; border: 1px solid rgba(176, 136, 98, 0.25); box-shadow: 0 18px 42px rgba(42, 30, 44, 0.18);
+        cursor: pointer; transition: transform 0.3s ease;
+      }
+      .polaroid-tile::before {
+        content: ''; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+        width: 72px; height: 20px; background: linear-gradient(90deg, rgba(247, 198, 218, 0.78), rgba(248, 218, 184, 0.78)); border-radius: 2px;
+      }
+      .polaroid-tile:hover { transform: rotate(0deg) translateY(-6px) scale(1.02) !important; }
+      .polaroid-photo-box { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; margin-bottom: 0.85rem; }
+      .polaroid-photo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+
+      .apologies-split { display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr); gap: 1.8rem; align-items: center; }
+      .scenery-frame { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 1px solid rgba(176, 136, 98, 0.34); }
+      .scenery-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      @media (max-width: 840px) {
+        .wish-split, .apologies-split { grid-template-columns: 1fr; gap: 1.5rem; }
+        .cinema-card { padding: 1.75rem 1.35rem; }
+        .rk-painting { max-width: 240px; }
+      }
+
+      .letters-desk { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.45rem; margin-top: 0.6rem; }
+      .letter-envelope {
+        position: relative; text-align: left; padding: 1.6rem 1.35rem 1.45rem; border-radius: 10px;
+        background: repeating-linear-gradient(transparent, transparent 27px, rgba(186, 152, 132, 0.14) 28px), linear-gradient(165deg, #fffdf8, #f7efe2);
+        border: 1px solid rgba(176, 136, 98, 0.36); box-shadow: 0 14px 34px rgba(58, 42, 54, 0.14); cursor: pointer;
+      }
+
+      .paper-modal-backdrop {
+        position: fixed; inset: 0; z-index: 40; display: none; align-items: center; justify-content: center;
+        padding: 1.25rem; background: rgba(36, 26, 44, 0.45); backdrop-filter: blur(7px);
+      }
+      .paper-modal-backdrop.open { display: flex; }
+      .paper-sheet {
+        width: 100%; max-width: 540px; max-height: 82dvh; overflow-y: auto; padding: 2.3rem 2rem 1.8rem; border-radius: 12px;
+        background: repeating-linear-gradient(transparent, transparent 31px, rgba(186, 152, 132, 0.18) 32px), linear-gradient(170deg, #fffdf8, #f8efe1);
+        border: 1px solid rgba(176, 136, 98, 0.42); box-shadow: 0 28px 70px rgba(28, 20, 38, 0.34); text-align: left;
+      }
+
+      .jar-showcase-shell { width: 100%; max-width: 960px; margin: 0 auto; padding: 0.75rem 1rem 1.2rem; text-align: center; }
+      .jar-header-block { display: inline-block; padding: 1rem 1.85rem; border-radius: 20px; background: rgba(255, 250, 244, 0.8); border: 1px solid var(--ivory-border); backdrop-filter: blur(14px); margin-bottom: 0.85rem; }
+      .jar-stage { position: relative; width: 100%; height: 455px; border-radius: 24px; background: radial-gradient(circle at 50% 45%, rgba(255, 252, 247, 0.62) 0%, rgba(247, 238, 232, 0.25) 65%, transparent 100%); overflow: hidden; margin-bottom: 0.85rem; }
+      @media (max-width: 640px) { .jar-stage { height: 390px; } }
+      .jar-canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+      .jar-hint-pill { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 0.42rem 1rem; border-radius: 999px; background: rgba(255, 250, 244, 0.9); border: 1px solid rgba(176, 136, 98, 0.34); font-size: 0.77rem; color: var(--ink-soft); pointer-events: none; white-space: nowrap; }
+
+      .gifts-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(200px, 0.65fr); gap: 1.6rem; align-items: start; }
+      @media (max-width: 780px) { .gifts-split { grid-template-columns: 1fr; } }
+      .gifts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.8rem; }
+      .gift-envelope { text-align: left; padding: 1rem; border-radius: 14px; border: 1px solid rgba(176, 136, 98, 0.32); background: rgba(255, 255, 255, 0.78); color: var(--ink-primary); cursor: pointer; }
+      .gift-envelope.active { border-color: var(--amber-bronze); background: linear-gradient(145deg, #fff6eb, #fcecf3); }
+    </style>
+  </head>
+  <body>
+    <div class="unified-backdrop" aria-hidden="true"></div>
+    <div class="unified-backdrop-veil" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header id="nav-wrap" class="chapter-nav-wrap"></header>
+      <main id="stage-root" style="flex:1;display:flex;align-items:center;justify-content:center;padding:1.2rem 0;"></main>
+      <footer style="text-align:center;font-size:0.72rem;letter-spacing:0.16em;color:rgba(255,250,244,0.88);text-shadow:0 1px 6px rgba(38,28,44,0.45);text-transform:uppercase;">
+        December 26 · Interactive C-Drama Demo (Key: 2612)
+      </footer>
+    </div>
+
+    <div id="paper-modal" class="paper-modal-backdrop" role="dialog" aria-modal="true">
+      <div class="paper-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <span id="modal-tag" style="font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;color:#99643a;"></span>
+          <button type="button" id="modal-x" style="background:none;border:none;font-size:1.15rem;cursor:pointer;color:#584966;">✕</button>
+        </div>
+        <div id="modal-greeting" class="font-handwritten" style="font-size:1.72rem;color:#2c2135;margin-bottom:0.45rem;"></div>
+        <div id="modal-body" class="font-handwritten" style="font-size:1.52rem;line-height:1.48;color:#332747;display:grid;gap:0.75rem;margin-bottom:1.3rem;"></div>
+        <div id="modal-actions" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script>
+      (function () {
+        const CHAPTERS = [
+          { id: 'wish', label: 'Wish' },
+          { id: 'memories', label: 'Memories' },
+          { id: 'letters', label: 'Letters' },
+          { id: 'song1', label: 'Song I' },
+          { id: 'apologies', label: 'Apologies' },
+          { id: 'song2', label: 'Song II' },
+          { id: 'gifts', label: 'Gifts' },
+          { id: 'jar', label: 'Memory Jar' },
+          { id: 'song3', label: 'Song III' },
+          { id: 'friendship', label: 'Friendship' },
+        ];
+
+        const MEMORIES = [
+          { tag: 'Photo + Memory 01', title: 'The Way You Notice Everything', img: './public/images/study-desk.jpg', tilt: -2.2, msg: 'Write a warm memory here—and place Vaishu’s real photograph in public/images/vaishu/.' },
+          { tag: 'Favorite Frame 02', title: 'A Scene Worth Replaying', img: './public/images/campus-backdrop.jpg', tilt: 1.8, msg: 'Describe a moment that still feels like golden afternoon sunlight through a classroom window.' },
+          { tag: 'Future Doctor 03', title: 'To the Doctor You Will Become', img: './public/images/tulips-gift.jpg', tilt: -1.4, msg: 'Celebrate her dream of becoming a doctor—and why you know she will achieve it.' },
+        ];
+
+        const LETTERS = [
+          { label: 'Letter I · A Quiet Morning', note: 'Note 01', tilt: -1.8, greeting: 'Dear Vaishuu,', body: ['[Editable letter placeholder] Write a nostalgic memory here—like passing a folded note across a wooden study desk beside an open window.', 'The cream stationery adjusts comfortably on both phones and laptops.'], closing: 'Warmly, Ahmed' },
+          { label: 'Letter II · Things You Brighten', note: 'Note 02', tilt: 1.5, greeting: 'To you,', body: ['[Editable letter placeholder] Share a moment when her kindness made an ordinary day unforgettable.'], closing: 'With gratitude, Ahmed' },
+          { label: 'Letter III · For the Days Ahead', note: 'Note 03', tilt: -1.2, greeting: 'Vaishuu,', body: ['[Editable letter placeholder] Leave an encouraging handwritten letter for her medical studies.'], closing: 'Always cheering for you, Ahmed' },
+        ];
+
+        const STAR_NOTES = [
+          { cat: 'A Beautiful Friendship Memory', color: 'pink', msg: '[Editable placeholder] A beautiful friendship memory — replace with your own words.' },
+          { cat: 'A Funny Little Moment', color: 'yellow', msg: '[Editable placeholder] A funny little moment — replace with a laugh you both share.' },
+          { cat: 'A Memorable Conversation', color: 'blue', msg: '[Editable placeholder] A memorable conversation — replace with words that stayed with you.' },
+          { cat: 'A Birthday Wish', color: 'lavender', msg: '[Editable placeholder] A birthday wish — replace with your heartfelt wish for Vaishu.' },
+          { cat: 'Something I Never Expressed', color: 'mint', msg: '[Editable placeholder] Something I never expressed — replace with a quiet truth.' },
+          { cat: 'A Special Memory Worth Preserving', color: 'peach', msg: '[Editable placeholder] A special memory worth preserving — replace with a moment you treasure.' },
+        ];
+
+        const SONGS = {
+          song1: { label: 'Chapter III · First Song', title: 'First Melody — Afternoon Sunlight', sub: 'Press play before reading the next chapter', notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 783.99], emotion: 'Share your own emotions about this first song—why it reminds you of Vaishuu and what you felt while choosing it.', lyric: '“Some melodies feel like late-afternoon light across a quiet campus—warm, unhurried, and true.”', prev: 'letters', next: 'apologies', nextLabel: 'Next: Apologies' },
+          song2: { label: 'Chapter V · Second Song', title: 'Second Melody — Dusk Over the River', sub: 'A quiet musical interlude beneath evening city lights', notes: [440, 523.25, 659.25, 587.33, 493.88, 587.33, 783.99, 659.25], emotion: 'Share all the emotions you wanted this second song to carry—calm, sincere, and hopeful.', lyric: '“Even when the evening settles over the city bridge, the warmth of the sunset lingers.”', prev: 'apologies', next: 'gifts', nextLabel: 'Next: Studio Gifts' },
+          song3: { label: 'Chapter VII · Final Song', title: 'Third Melody — Under One Sky', sub: 'One last song before the closing wish', notes: [392, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33, 493.88], emotion: 'Describe the feeling you want lingering right before your final friendship message.', lyric: '“Even when the credits roll, the best melodies stay softly beside us.”', prev: 'jar', next: 'friendship', nextLabel: 'Next: Friendship' },
+        };
+
+        const GIFTS = Array.from({ length: 6 }, (_, i) => ({
+          id: i + 1, num: String(i + 1).padStart(2, '0'), title: `Studio Gift ${i + 1}`, teaser: `Your studio gift link #${i + 1} waits behind this seal.`,
+        }));
+
+        let audioCtx = null, synthTimer = null, isPlaying = false;
+        function stopSong() { if (synthTimer) { clearInterval(synthTimer); synthTimer = null; } isPlaying = false; }
+        function playTone(f) {
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.001, now); g.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+          o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 1.45);
+        }
+        function toggleSong(notes, btn) {
+          if (isPlaying) { stopSong(); btn.textContent = '▶ Play Melody'; return; }
+          if (!audioCtx) { const C = window.AudioContext || window.webkitAudioContext; if (C) audioCtx = new C(); }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          let i = 0; isPlaying = true; btn.textContent = '❚❚ Pause Melody';
+          playTone(notes[i++ % notes.length]);
+          synthTimer = setInterval(() => playTone(notes[i++ % notes.length]), 720);
+        }
+
+        let unlocked = false, activeChapter = 'wish', openedGifts = new Set(), activeGift = null, jarCleanup = null;
+        const navWrap = document.getElementById('nav-wrap');
+        const stageRoot = document.getElementById('stage-root');
+        const modal = document.getElementById('paper-modal');
+
+        function closeModal() { modal.classList.remove('open'); }
+        document.getElementById('modal-x').onclick = closeModal;
+        modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+        function openLetterModal(l) {
+          document.getElementById('modal-tag').textContent = l.label;
+          document.getElementById('modal-greeting').textContent = l.greeting;
+          document.getElementById('modal-body').innerHTML = l.body.map((p) => `<p>${p}</p>`).join('');
+          document.getElementById('modal-actions').innerHTML = `<span class="font-handwritten" style="font-size:1.45rem;color:#99643a;">${l.closing}</span><button class="btn-ghost" id="m-close">Close Letter</button>`;
+          document.getElementById('m-close').onclick = closeModal;
+          modal.classList.add('open');
+        }
+
+        function openPhotoModal(m) {
+          document.getElementById('modal-tag').textContent = m.tag;
+          document.getElementById('modal-greeting').textContent = m.title;
+          document.getElementById('modal-body').innerHTML = `<div class="scenery-frame"><img src="${m.img}" alt="${m.title}" /></div><p class="cinema-prose">${m.msg}</p>`;
+          document.getElementById('modal-actions').innerHTML = `<button class="btn-ghost" id="m-close">Close</button>`;
+          document.getElementById('m-close').onclick = closeModal;
+          modal.classList.add('open');
+        }
+
+        function go(ch) {
+          stopSong(); closeModal();
+          if (jarCleanup) { jarCleanup(); jarCleanup = null; }
+          activeChapter = ch; render();
+        }
+
+        // ==================== 3D MILK BOTTLE + 62 LUCKY STARS + 3D UNFOLDING PAPER STRIP ====================
+        function makePuffyStarGeo(outerR, innerR, puff) {
+          const pos = [], perim = [];
+          for (let i = 0; i < 10; i++) {
+            const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+            const r = i % 2 === 0 ? outerR : innerR;
+            perim.push([Math.cos(a) * r, Math.sin(a) * r, i % 2 === 0 ? 0 : 0.008]);
+          }
+          const push = (a, b, c) => pos.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]);
+          for (let i = 0; i < 10; i++) {
+            const p1 = perim[i], p2 = perim[(i + 1) % 10];
+            push([0,0,puff], p1, p2);
+            push([0,0,-puff], p2, p1);
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+          g.computeVertexNormals();
+          return g;
+        }
+
+        function makePaperTex(cat, msg, bgHex, segs) {
+          const w = 1536, h = 384, c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = bgHex; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(155,118,92,0.24)'; ctx.lineWidth = 4; ctx.strokeRect(10, 10, w - 20, h - 20);
+          const sw = w / segs;
+          for (let i = 1; i < segs; i++) {
+            const x = i * sw, gr = ctx.createLinearGradient(x - 10, 0, x + 10, 0);
+            gr.addColorStop(0, 'rgba(110,82,65,0)'); gr.addColorStop(0.5, 'rgba(110,82,65,0.16)'); gr.addColorStop(1, 'rgba(110,82,65,0)');
+            ctx.fillStyle = gr; ctx.fillRect(x - 10, 0, 20, h);
+          }
+          ctx.fillStyle = '#8b5b3c'; ctx.font = '600 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(cat.toUpperCase(), 52, 64);
+          ctx.fillStyle = '#2d2138'; ctx.font = '600 44px "Caveat", cursive';
+          const words = msg.split(/\s+/), lines = []; let cur = '';
+          words.forEach((wd) => {
+            const t = cur ? cur + ' ' + wd : wd;
+            if (ctx.measureText(t).width > w - 110) { if (cur) lines.push(cur); cur = wd; } else cur = t;
+          });
+          if (cur) lines.push(cur);
+          lines.slice(0, 4).forEach((ln, idx) => ctx.fillText(ln, 52, (lines.length <= 2 ? 168 : 138) + idx * 58));
+          const tex = new THREE.CanvasTexture(c);
+          tex.needsUpdate = true;
+          return tex;
+        }
+
+        function mountJar() {
+          if (!window.THREE) return;
+          const stage = document.getElementById('jar-stage');
+          const canvas = document.getElementById('jar-canvas');
+          const closeWrap = document.getElementById('star-close-wrap');
+          const hintPill = document.getElementById('jar-hint-pill');
+          if (!stage || !canvas) return;
+
+          const STAR_HEX = { pink: 0xf7b8cc, yellow: 0xfff0a8, blue: 0xb5dcff, lavender: 0xd5c2ff, mint: 0xb4ebd0, peach: 0xffd2b5 };
+          const PAPER_HEX = { pink: '#fde3ec', yellow: '#fff8d9', blue: '#e4f1ff', lavender: '#eee6ff', mint: '#e3f7ec', peach: '#ffebde' };
+          const KEYS = ['pink', 'yellow', 'blue', 'lavender', 'mint', 'peach'];
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(40, stage.clientWidth / stage.clientHeight, 0.1, 60);
+          camera.position.set(0, 0.35, 6.4); camera.lookAt(0, -0.05, 0);
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setSize(stage.clientWidth, stage.clientHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          scene.add(new THREE.AmbientLight(0xfff5ec, 1.05));
+          const kl = new THREE.DirectionalLight(0xfffaf0, 1.85); kl.position.set(4.5, 6.5, 6); scene.add(kl);
+          const rl = new THREE.DirectionalLight(0xd9e4ff, 1.25); rl.position.set(-5, 3, -4); scene.add(rl);
+
+          const bottleGroup = new THREE.Group(); bottleGroup.position.set(0, -0.15, 0); scene.add(bottleGroup);
+          const pts = [
+            new THREE.Vector2(0,-1.62), new THREE.Vector2(0.84,-1.62), new THREE.Vector2(0.96,-1.48), new THREE.Vector2(0.98,-1.24),
+            new THREE.Vector2(0.98,0.16), new THREE.Vector2(0.94,0.38), new THREE.Vector2(0.76,0.68), new THREE.Vector2(0.52,0.94),
+            new THREE.Vector2(0.45,1.08), new THREE.Vector2(0.45,1.38), new THREE.Vector2(0.51,1.42), new THREE.Vector2(0.51,1.49), new THREE.Vector2(0.43,1.49)
+          ];
+          const bottleMesh = new THREE.Mesh(
+            new THREE.LatheGeometry(pts, 48),
+            new THREE.MeshPhysicalMaterial({ color: 0xf7fbff, metalness: 0.04, roughness: 0.05, transmission: 0.92, ior: 1.48, transparent: true, opacity: 0.34, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide })
+          );
+          bottleMesh.renderOrder = 3; bottleGroup.add(bottleMesh);
+
+          const capGroup = new THREE.Group(); capGroup.position.set(0, 1.5, 0);
+          capGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.51, 0.52, 0.24, 36), new THREE.MeshStandardMaterial({ color: 0xf5ede0, roughness: 0.36, metalness: 0.12 })));
+          const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.525, 0.525, 0.05, 36), new THREE.MeshStandardMaterial({ color: 0xd6b888, metalness: 0.45, roughness: 0.32 }));
+          trim.position.y = -0.09; capGroup.add(trim); bottleGroup.add(capGroup);
+
+          const starGeo = makePuffyStarGeo(0.165, 0.098, 0.072);
+          const allStars = [], noteStars = [];
+          const totalStars = 62;
+
+          for (let i = 0; i < totalStars; i++) {
+            const layer = Math.floor(i / 8), angle = i * 2.39996 + layer * 0.5;
+            const maxR = layer > 5 ? 0.56 : 0.72;
+            const rad = (0.14 + ((i % 4) / 4) * maxR) * (0.85 + Math.random() * 0.15);
+            const y = -1.42 + layer * 0.23 + (Math.random() - 0.5) * 0.08;
+            const noteIdx = i >= totalStars - STAR_NOTES.length ? i - (totalStars - STAR_NOTES.length) : null;
+            const ck = noteIdx !== null ? STAR_NOTES[noteIdx].color : KEYS[i % KEYS.length];
+
+            const mesh = new THREE.Mesh(starGeo, new THREE.MeshStandardMaterial({ color: STAR_HEX[ck], roughness: 0.72, metalness: 0.04, flatShading: true }));
+            const homePos = new THREE.Vector3(Math.cos(angle) * rad, y, Math.sin(angle) * rad);
+            const homeRot = new THREE.Euler(Math.random() * 3.14, Math.random() * 3.14, Math.random() * 3.14);
+            mesh.position.copy(homePos); mesh.rotation.copy(homeRot); mesh.scale.setScalar(0.92 + Math.random() * 0.18);
+            mesh.userData.starIndex = i; bottleGroup.add(mesh);
+
+            const item = { mesh, homePos, homeRot, noteIndex: noteIdx, ck };
+            allStars.push(item);
+            if (noteIdx !== null) noteStars.push(item);
+          }
+
+          // 3D Articulated Folding Paper Strip
+          const segs = 10, totalW = 3.5, stripH = 0.88, segW = totalW / segs;
+          const stripRoot = new THREE.Group(); stripRoot.position.set(0, 0.25, 2.75); stripRoot.visible = false; scene.add(stripRoot);
+          let paperTex = makePaperTex(STAR_NOTES[0].cat, STAR_NOTES[0].msg, PAPER_HEX.pink, segs);
+          const stripMat = new THREE.MeshStandardMaterial({ map: paperTex, roughness: 0.82, side: THREE.DoubleSide });
+          const pivots = [];
+          let parent = stripRoot;
+          for (let s = 0; s < segs; s++) {
+            const p = new THREE.Group(); p.position.set(s === 0 ? -totalW / 2 : segW, 0, 0);
+            const g = new THREE.PlaneGeometry(segW, stripH);
+            const uv = g.attributes.uv;
+            uv.setXY(0, s / segs, 1); uv.setXY(1, (s + 1) / segs, 1); uv.setXY(2, s / segs, 0); uv.setXY(3, (s + 1) / segs, 0);
+            uv.needsUpdate = true;
+            const m = new THREE.Mesh(g, stripMat); m.position.set(segW / 2, 0, 0); p.add(m);
+            parent.add(p); pivots.push(p); parent = p;
+          }
+
+          function applyFold(u) {
+            const f = (1 - u) * 2.72;
+            pivots.forEach((pv, i) => { pv.rotation.y = i === 0 ? (1 - u) * -0.9 : (i % 2 === 1 ? f : -f); });
+            stripRoot.scale.setScalar(0.18 + u * 0.82);
+          }
+
+          let phase = 'closed', activeStar = null, ptrIdx = 0, prog = 0, targetRot = 0, t = 0, animId = 0;
+          const neckPos = new THREE.Vector3(0, 1.85, 0), frontWorld = new THREE.Vector3(0, 0.25, 2.75), tmp = new THREE.Vector3();
+
+          function syncUi() {
+            if (hintPill) hintPill.style.display = phase === 'closed' ? 'block' : 'none';
+            if (closeWrap) closeWrap.style.display = phase === 'open' || phase === 'unfolding' ? 'flex' : 'none';
+          }
+
+          function openStar(nIdx) {
+            if (phase !== 'closed') return;
+            const norm = (nIdx + noteStars.length) % noteStars.length;
+            activeStar = noteStars[norm]; ptrIdx = norm;
+            const nd = STAR_NOTES[norm];
+            paperTex.dispose(); paperTex = makePaperTex(nd.cat, nd.msg, PAPER_HEX[activeStar.ck], segs);
+            stripMat.map = paperTex; stripMat.needsUpdate = true;
+            prog = 0; phase = 'emerging'; syncUi();
+          }
+
+          function closeStar() {
+            if (phase !== 'open' && phase !== 'unfolding') return;
+            prog = 0; phase = 'folding'; syncUi();
+          }
+
+          const closeBtn = document.getElementById('fold-back-btn');
+          if (closeBtn) closeBtn.onclick = closeStar;
+
+          const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+          canvas.onpointerdown = (e) => {
+            if (phase === 'open') { closeStar(); return; }
+            if (phase !== 'closed') return;
+            const r = canvas.getBoundingClientRect();
+            ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+            ndc.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+            ray.setFromCamera(ndc, camera);
+            const hits = ray.intersectObjects(allStars.map((s) => s.mesh), false);
+            if (hits.length > 0) {
+              const st = allStars[hits[0].object.userData.starIndex];
+              if (st && st.noteIndex !== null) { openStar(st.noteIndex); return; }
+            }
+            openStar((ptrIdx + 1) % STAR_NOTES.length);
+          };
+
+          const onMove = (e) => { const r = stage.getBoundingClientRect(); targetRot = ((e.clientX - r.left) / r.width - 0.5) * 0.55; };
+          stage.addEventListener('pointermove', onMove, { passive: true });
+
+          function tick() {
+            animId = requestAnimationFrame(tick); t += 0.016;
+            if (phase === 'closed') {
+              bottleGroup.rotation.y += (targetRot + Math.sin(t * 0.35) * 0.14 - bottleGroup.rotation.y) * 0.06;
+              capGroup.position.y += (1.5 - capGroup.position.y) * 0.12;
+              stripRoot.visible = false;
+            } else if (phase === 'emerging' && activeStar) {
+              prog = Math.min(1, prog + 0.022);
+              capGroup.position.y = 1.5 + Math.min(1, prog * 2.2) * 0.92;
+              capGroup.rotation.y = Math.min(1, prog * 2.2) * 2.4;
+              if (prog < 0.5) {
+                const u = 1 - Math.pow(1 - prog * 2, 3);
+                activeStar.mesh.position.lerpVectors(activeStar.homePos, neckPos, u);
+              } else {
+                const u = 1 - Math.pow(1 - (prog - 0.5) * 2, 3);
+                bottleGroup.worldToLocal(tmp.copy(frontWorld));
+                activeStar.mesh.position.lerpVectors(neckPos, tmp, u);
+              }
+              activeStar.mesh.rotation.x += 0.035; activeStar.mesh.rotation.y += 0.045;
+              activeStar.mesh.scale.setScalar(1 + prog * 0.55);
+              if (prog >= 1) { prog = 0; activeStar.mesh.visible = false; stripRoot.visible = true; applyFold(0); phase = 'unfolding'; syncUi(); }
+            } else if (phase === 'unfolding') {
+              prog = Math.min(1, prog + 0.028);
+              applyFold(1 - Math.pow(1 - prog, 3));
+              stripRoot.rotation.y = targetRot * 0.35;
+              if (prog >= 1) { phase = 'open'; syncUi(); }
+            } else if (phase === 'open') {
+              applyFold(1);
+              stripRoot.rotation.y += (targetRot * 0.35 - stripRoot.rotation.y) * 0.08;
+              stripRoot.position.y = 0.25 + Math.sin(t * 1.4) * 0.03;
+            } else if (phase === 'folding') {
+              prog = Math.min(1, prog + 0.032);
+              applyFold(1 - Math.pow(prog, 2));
+              if (prog >= 1) { stripRoot.visible = false; activeStar.mesh.visible = true; prog = 0; phase = 'returning'; syncUi(); }
+            } else if (phase === 'returning' && activeStar) {
+              prog = Math.min(1, prog + 0.026);
+              if (prog < 0.5) {
+                bottleGroup.worldToLocal(tmp.copy(frontWorld));
+                activeStar.mesh.position.lerpVectors(tmp, neckPos, prog * 2);
+              } else {
+                activeStar.mesh.position.lerpVectors(neckPos, activeStar.homePos, (prog - 0.5) * 2);
+              }
+              activeStar.mesh.scale.setScalar(1.55 - prog * 0.55);
+              const cp = Math.max(0, (prog - 0.45) / 0.55);
+              capGroup.position.y = 2.42 - cp * 0.92; capGroup.rotation.y = (1 - cp) * 2.4;
+              if (prog >= 1) {
+                activeStar.mesh.position.copy(activeStar.homePos); activeStar.mesh.rotation.copy(activeStar.homeRot);
+                activeStar.mesh.scale.setScalar(1); activeStar = null; phase = 'closed'; syncUi();
+              }
+            }
+            renderer.render(scene, camera);
+          }
+          tick();
+          jarCleanup = () => { cancelAnimationFrame(animId); stage.removeEventListener('pointermove', onMove); renderer.dispose(); };
+        }
+
+        function render() {
+          navWrap.innerHTML = unlocked
+            ? `<nav class="chapter-nav-bar">${CHAPTERS.map((c) => `<button class="chapter-pill ${activeChapter === c.id ? 'active' : ''}" data-go="${c.id}">${c.label}</button>`).join('')}</nav>`
+            : '';
+          navWrap.querySelectorAll('[data-go]').forEach((b) => (b.onclick = () => go(b.dataset.go)));
+
+          if (!unlocked) {
+            stageRoot.innerHTML = `
+              <section class="cinema-card cinema-card--narrow">
+                <div style="display:inline-block;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#99643a;margin-bottom:1rem;padding-bottom:0.45rem;border-bottom:1px solid rgba(153,100,58,0.3);">December 26 · Private Keepsake</div>
+                <h1 class="cinema-heading">Hey Vaishuu, there’s a special gift waiting inside for you.</h1>
+                <p class="cinema-subline">Step quietly past the afternoon sunlight—only one key opens what waits inside.</p>
+                <form id="open-form" style="display:grid;gap:0.85rem;">
+                  <div style="position:relative;">
+                    <input id="p-in" type="password" placeholder="Enter secret key (demo: 2612)" style="width:100%;padding:0.9rem 3.2rem 0.9rem 1.2rem;border-radius:999px;border:1px solid rgba(164,122,82,0.42);background:rgba(255,255,255,0.85);color:#2c2135;font-size:0.95rem;text-align:center;outline:none;" />
+                    <button type="button" id="p-eye" style="position:absolute;right:1rem;top:50%;transform:translateY(-50%);background:none;border:none;color:#766580;font-size:0.78rem;cursor:pointer;">Show</button>
+                  </div>
+                  <p id="p-err" style="color:#a74264;font-size:0.84rem;min-height:1rem;"></p>
+                  <button type="submit" class="btn-cinema" style="width:100%;">Open Your Surprise</button>
+                </form>
+                <button type="button" id="p-hint-btn" class="btn-ghost" style="margin-top:1rem;font-size:0.8rem;">Need a quiet hint?</button>
+                <p id="p-hint-txt" class="font-handwritten" style="display:none;margin-top:0.6rem;font-size:1.32rem;color:#6b4b35;">“Think of December 26 — enter 2612 in this demo.”</p>
+              </section>`;
+            const pIn = document.getElementById('p-in');
+            document.getElementById('p-eye').onclick = () => {
+              const mask = pIn.type === 'password'; pIn.type = mask ? 'text' : 'password';
+              document.getElementById('p-eye').textContent = mask ? 'Hide' : 'Show';
+            };
+            document.getElementById('p-hint-btn').onclick = () => {
+              const ht = document.getElementById('p-hint-txt'); ht.style.display = ht.style.display === 'block' ? 'none' : 'block';
+            };
+            document.getElementById('open-form').onsubmit = (e) => {
+              e.preventDefault();
+              if (pIn.value.trim() === '2612') { unlocked = true; go('wish'); }
+              else document.getElementById('p-err').textContent = 'Not quite that key—try 2612 for the demo.';
+            };
+            return;
+          }
+
+          if (activeChapter === 'wish') {
+            stageRoot.innerHTML = `
+              <section class="cinema-card cinema-card--wide">
+                <div class="wish-split">
+                  <div>
+                    <div class="chapter-eyebrow"><span>Chapter I · Birthday Wish</span><span>December 26</span></div>
+                    <h2 class="cinema-heading">Happy Birthday, Vaishuu</h2>
+                    <p class="cinema-subline">December 26 — Sunlight, Grace & Quiet Promises</p>
+                    <div style="display:grid;gap:1rem;">
+                      <p class="cinema-prose">Tonight feels like the quietest, softest scene from Hidden Love and When I Fly Towards You—where nothing is rushed, and every small detail actually means something.</p>
+                      <p class="cinema-prose">You notice the tiniest things nobody else sees, and you carry a grace that makes every room calmer. With Radha Krishna’s gentle blessings around you, I know without a doubt you are going to wear that white coat one day and heal so many hearts.</p>
+                    </div>
+                    <div class="chapter-footer"><span class="font-display" style="color:#99643a;font-size:0.94rem;">— Ahmed</span><button class="btn-cinema" id="next-ch">Next: Memories →</button></div>
+                  </div>
+                  <div style="display:flex;justify-content:center;"><img src="./public/images/radha-krishna.jpg" alt="Radha and Krishna devotional painting" class="rk-painting" /></div>
+                </div>
+              </section>`;
+            document.getElementById('next-ch').onclick = () => go('memories');
+          } else if (activeChapter === 'memories') {
+            stageRoot.innerHTML = `
+              <section class="scrapbook-shell">
+                <div class="scrapbook-header">
+                  <div class="chapter-eyebrow" style="margin-bottom:0.45rem;"><span>Chapter II · Cherished Memories</span><span>${MEMORIES.length} Photographs</span></div>
+                  <h2 class="cinema-heading">Moments Worth Keeping</h2>
+                  <p class="cinema-subline" style="margin-bottom:0;">Scrapbook frames of our favorite memories—tap any photograph to view it up close.</p>
+                </div>
+                <div class="scrapbook-grid">
+                  ${MEMORIES.map((m, i) => `
+                    <button class="polaroid-tile" data-m="${i}" style="transform:rotate(${m.tilt}deg);">
+                      <div class="polaroid-photo-box"><img src="${m.img}" alt="${m.title}" /></div>
+                      <span style="display:block;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:#99643a;margin-bottom:0.3rem;">${m.tag}</span>
+                      <h3 class="font-display" style="font-size:1.02rem;margin-bottom:0.35rem;">${m.title}</h3>
+                      <p class="font-handwritten" style="font-size:1.35rem;line-height:1.35;color:#584966;">${m.msg}</p>
+                    </button>`).join('')}
+                </div>
+                <div class="chapter-footer" style="background:rgba(255,250,244,0.8);padding:1rem 1.4rem;border-radius:999px;margin-top:2rem;border:1px solid rgba(176,136,98,0.3);">
+                  <button class="btn-ghost" id="b-ch">← Back</button><button class="btn-cinema" id="n-ch">Next: Memory Letters →</button>
+                </div>
+              </section>`;
+            stageRoot.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => openPhotoModal(MEMORIES[Number(b.dataset.m)])));
+            document.getElementById('b-ch').onclick = () => go('wish');
+            document.getElementById('n-ch').onclick = () => go('letters');
+          } else if (activeChapter === 'letters') {
+            stageRoot.innerHTML = `
+              <section class="cinema-card cinema-card--wide">
+                <div class="chapter-eyebrow"><span>Handwritten Keepsakes</span><span>${LETTERS.length} Letters</span></div>
+                <h2 class="cinema-heading">Letters That Hold Our Little Memories</h2>
+                <p class="cinema-subline">Select any sealed sheet to unfold its handwritten note.</p>
+                <div class="letters-desk">
+                  ${LETTERS.map((l, i) => `
+                    <button class="letter-envelope" data-l="${i}" style="transform:rotate(${l.tilt}deg);">
+                      <div style="display:flex;justify-content:space-between;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#99643a;margin-bottom:0.55rem;"><span>${l.note}</span><span>Unfold</span></div>
+                      <div class="font-handwritten" style="font-size:1.55rem;color:#2c2135;">${l.label}</div>
+                      <p class="font-handwritten" style="font-size:1.22rem;color:#584966;margin-top:0.4rem;">${l.greeting} Tap to read the unfolded letter...</p>
+                    </button>`).join('')}
+                </div>
+                <div class="chapter-footer"><button class="btn-ghost" id="b-ch">← Back</button><button class="btn-cinema" id="n-ch">Next: First Song →</button></div>
+              </section>`;
+            stageRoot.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => openLetterModal(LETTERS[Number(b.dataset.l)])));
+            document.getElementById('b-ch').onclick = () => go('memories');
+            document.getElementById('n-ch').onclick = () => go('song1');
+          } else if (SONGS[activeChapter]) {
+            const s = SONGS[activeChapter];
+            stageRoot.innerHTML = `
+              <section class="cinema-card">
+                <div class="chapter-eyebrow"><span>${s.label}</span><span>♪ Melody</span></div>
+                <h2 class="cinema-heading">${s.title}</h2>
+                <p class="cinema-subline">${s.sub}</p>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:0.95rem;padding:1.4rem;border-radius:18px;background:rgba(255,255,255,0.78);border:1px solid rgba(176,136,98,0.34);margin-bottom:1.2rem;">
+                  <button class="btn-cinema" id="play-btn">▶ Play Melody</button>
+                  <p style="font-size:0.77rem;color:#766580;">Plays demo melody · Later plays your MP3 from public/audio/</p>
+                </div>
+                <div style="padding:1.1rem 1.2rem;border-radius:14px;background:rgba(255,255,255,0.74);border:1px solid rgba(176,136,98,0.28);margin-bottom:0.95rem;">
+                  <div style="color:#99643a;font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.35rem;">♡ Emotions Behind This Song</div>
+                  <p class="cinema-prose">${s.emotion}</p>
+                </div>
+                <div style="padding:0.85rem 1.1rem;border-left:2px solid #b57745;background:rgba(255,255,255,0.56);border-radius:0 10px 10px 0;">
+                  <p class="font-poetic" style="font-style:italic;color:#584966;font-size:1.12rem;">${s.lyric}</p>
+                </div>
+                <div class="chapter-footer"><button class="btn-ghost" id="b-ch">← Back</button><button class="btn-cinema" id="n-ch">${s.nextLabel} →</button></div>
+              </section>`;
+            document.getElementById('play-btn').onclick = (e) => toggleSong(s.notes, e.currentTarget);
+            document.getElementById('b-ch').onclick = () => go(s.prev);
+            document.getElementById('n-ch').onclick = () => go(s.next);
+          } else if (activeChapter === 'apologies') {
+            stageRoot.innerHTML = `
+              <section class="cinema-card cinema-card--wide">
+                <div class="chapter-eyebrow"><span>Chapter IV · Quiet Apologies</span><span>01 / 01</span></div>
+                <div class="apologies-split">
+                  <div class="scenery-frame"><img src="./public/images/sunset-evening.jpg" alt="Evening river sunset" /></div>
+                  <div>
+                    <h2 class="cinema-heading">Pages Where I Could Have Done Better</h2>
+                    <p class="cinema-subline">Calm, sincere words beneath evening light—kept separate from happy memories.</p>
+                    <div style="padding:1.2rem;border-radius:16px;background:rgba(255,255,255,0.72);border:1px solid rgba(176,136,98,0.3);">
+                      <span style="display:inline-block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#99643a;margin-bottom:0.45rem;">Honest Line</span>
+                      <p class="cinema-prose">For the moments I misunderstood, reacted too quickly, or didn’t say things gently enough—I wanted to own up to my mistakes softly, without excuses.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="chapter-footer"><button class="btn-ghost" id="b-ch">← Back</button><button class="btn-cinema" id="n-ch">Next: Second Song →</button></div>
+              </section>`;
+            document.getElementById('b-ch').onclick = () => go('song1');
+            document.getElementById('n-ch').onclick = () => go('song2');
+          } else if (activeChapter === 'gifts') {
+            stageRoot.innerHTML = `
+              <section class="cinema-card cinema-card--wide">
+                <div class="chapter-eyebrow"><span>Chapter VI · Studio Gifts</span><span>${openedGifts.size}/${GIFTS.length} Unsealed</span></div>
+                <h2 class="cinema-heading">Unseal Your Studio Gifts</h2>
+                <p class="cinema-subline">Each sealed envelope holds a studio gift created for you. Open them one by one.</p>
+                <div class="gifts-split">
+                  <div>
+                    <div class="gifts-grid">
+                      ${GIFTS.map((g) => `
+                        <button class="gift-envelope ${activeGift && activeGift.id === g.id ? 'active' : ''}" data-g="${g.id}">
+                          <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#99643a;margin-bottom:0.4rem;"><span class="font-display">GIFT ${g.num}</span><span>${openedGifts.has(g.id) ? '✓' : '✦'}</span></div>
+                          <p style="font-size:0.86rem;font-weight:500;">${openedGifts.has(g.id) ? g.title : 'Tap to unseal'}</p>
+                        </button>`).join('')}
+                    </div>
+                    ${activeGift ? `<div style="margin-top:1rem;padding:1.2rem;border-radius:16px;background:rgba(255,255,255,0.85);border:1px solid rgba(153,100,58,0.36);">
+                      <div style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#99643a;margin-bottom:0.3rem;">Gift ${activeGift.num} Unsealed</div>
+                      <h3 class="font-display" style="font-size:1.12rem;margin-bottom:0.3rem;">${activeGift.title}</h3>
+                      <p class="cinema-prose" style="margin-bottom:0.85rem;">${activeGift.teaser}</p>
+                      <button class="btn-cinema" onclick="alert('Demo link! Later this opens your studio URL.')">Open Gift ↗</button>
+                    </div>` : ''}
+                  </div>
+                  <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(176,136,98,0.34);box-shadow:0 14px 32px rgba(48,36,48,0.14);">
+                    <img src="./public/images/tulips-gift.jpg" alt="Pastel lavender, pink, and white tulips on warm linen" style="width:100%;height:auto;display:block;" />
+                  </div>
+                </div>
+                <div class="chapter-footer"><button class="btn-ghost" id="b-ch">← Back</button><button class="btn-cinema" id="n-ch">Next: Memory Jar →</button></div>
+              </section>`;
+            stageRoot.querySelectorAll('[data-g]').forEach((b) => {
+              b.onclick = () => { const id = Number(b.dataset.g); openedGifts.add(id); activeGift = GIFTS.find((x) => x.id === id); render(); };
+            });
+            document.getElementById('b-ch').onclick = () => go('song2');
+            document.getElementById('n-ch').onclick = () => go('jar');
+          } else if (activeChapter === 'jar') {
+            stageRoot.innerHTML = `
+              <section class="jar-showcase-shell">
+                <div class="jar-header-block">
+                  <h2 class="cinema-heading">A Jar Full of Little Memories</h2>
+                  <p class="cinema-subline" style="margin-bottom:0.2rem;">Some moments are too precious to leave behind.</p>
+                </div>
+                <div id="jar-stage" class="jar-stage">
+                  <canvas id="jar-canvas" class="jar-canvas" tabindex="0" aria-label="Interactive 3D glass milk bottle filled with origami lucky stars"></canvas>
+                  <div id="jar-hint-pill" class="jar-hint-pill">Tap any pastel lucky star inside the milk bottle to unfold it</div>
+                </div>
+                <div id="star-close-wrap" style="display:none;justify-content:center;margin-bottom:0.5rem;">
+                  <button type="button" id="fold-back-btn" class="btn-cinema">↺ Fold Star Back Into Bottle</button>
+                </div>
+                <div class="chapter-footer" style="max-width:820px;margin-inline:auto;">
+                  <button class="btn-ghost" id="b-ch">← Back</button>
+                  <button class="btn-cinema" id="n-ch">Next: Final Song →</button>
+                </div>
+              </section>`;
+            document.getElementById('b-ch').onclick = () => go('gifts');
+            document.getElementById('n-ch').onclick = () => go('song3');
+            mountJar();
+          } else if (activeChapter === 'friendship') {
+            stageRoot.innerHTML = `
+              <section class="cinema-card" style="text-align:center;">
+                <div class="chapter-eyebrow"><span>Final Chapter · A Friendship Wish</span><span>December 26</span></div>
+                <h2 class="cinema-heading">Will You Stay My Friend Under This Same Sky?</h2>
+                <div style="display:grid;gap:1.05rem;margin:1.35rem 0 1.6rem;">
+                  <p class="cinema-prose">After every wish, photograph, letter, song, and honest word—here is the simplest truth I wanted to end with: having you in my life as a true friend means more to me than words usually manage to say.</p>
+                  <p class="cinema-prose">As you chase your dream of becoming a doctor, through every quiet evening and sunlit morning, I would love to keep cheering for you—and keep building new memories as your friend.</p>
+                </div>
+                <p class="font-poetic" style="font-size:1.32rem;font-style:italic;color:#99643a;">Always rooting for you — Ahmed</p>
+                <div class="chapter-footer"><button class="btn-ghost" id="b-ch">← Back</button><button class="btn-cinema" id="replay">↺ Read From Beginning</button></div>
+              </section>`;
+            document.getElementById('b-ch').onclick = () => go('song3');
+            document.getElementById('replay').onclick = () => go('wish');
+          }
+        }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
